@@ -53,6 +53,14 @@ void save_bmp32(const char *filename, const uint32_t *pixels, int width, int hei
 }
 
 int calculate_mandelbrot(double real, double imag, int max_iter) {
+    double q = (real - 0.25) * (real - 0.25) + imag * imag;
+    if (q * (q + (real - 0.25)) <= 0.25 * imag * imag) {
+        return max_iter;
+    }
+    if ((real + 1.0) * (real + 1.0) + imag * imag <= 0.0625) {
+        return max_iter;
+    }
+    
     double complex z = 0.0 + 0.0 * 1.0fi;
     double complex c = real + imag * 1.0fi;
     
