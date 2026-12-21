@@ -1,3 +1,4 @@
+#include <omp.h>
 #include <stdio.h>
 #include <stdint.h>
 #include <stdlib.h>
@@ -85,6 +86,7 @@ int main() {
     
     double scale = 2.2 / HEIGHT;
     
+    #pragma omp parallel for schedule(dynamic, 16)
     for (int y = 0; y < HEIGHT; ++y) {
         double imag = (y - HEIGHT / 2.0) * scale;
         
