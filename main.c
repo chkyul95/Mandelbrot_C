@@ -99,8 +99,8 @@ int main() {
     
     QueryPerformanceCounter(&start);
     
-    for (int x = 0; x < WIDTH; ++x) {
-        for (int y = 0; y < HEIGHT; ++y) {
+    for (int y = 0; y < HEIGHT; ++y) {
+        for (int x = 0; x < WIDTH; ++x) {
             int iter = calculate_mandelbrot(x, y, MAX_ITER);
             
             if (iter == MAX_ITER) {
