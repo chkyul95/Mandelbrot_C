@@ -71,11 +71,7 @@ static inline double cpx_abs_square(cpx_t a) {
     return a.real * a.real + a.imag * a.imag;
 }
 
-int calculate_mandelbrot(int x, int y, int max_iter) {
-    double scale = 2.2 / HEIGHT;
-    double real = (x - WIDTH / 2.0) * scale - 0.5;
-    double imag = (y - HEIGHT / 2.0) * scale;
-    
+int calculate_mandelbrot(double real, double imag, int max_iter) {
     cpx_t z = {0};
     cpx_t c = {real, imag};
     
@@ -99,9 +95,15 @@ int main() {
     
     QueryPerformanceCounter(&start);
     
+    double scale = 2.2 / HEIGHT;
+    
     for (int y = 0; y < HEIGHT; ++y) {
+        double imag = (y - HEIGHT / 2.0) * scale;
+        
         for (int x = 0; x < WIDTH; ++x) {
-            int iter = calculate_mandelbrot(x, y, MAX_ITER);
+            double real = (x - WIDTH / 2.0) * scale - 0.5;
+            
+            int iter = calculate_mandelbrot(real, imag, MAX_ITER);
             
             if (iter == MAX_ITER) {
                 buffer[y * WIDTH + x] = 0x00000000;
