@@ -4,6 +4,8 @@
 
 #include <windows.h>
 
+#include <complex.h>
+
 #define WIDTH 1920
 #define HEIGHT 1080
 
@@ -50,36 +52,14 @@ void save_bmp32(const char *filename, const uint32_t *pixels, int width, int hei
     fclose(fp);
 }
 
-typedef struct {
-    double real;
-    double imag;
-} cpx_t;
-
-static inline cpx_t cpx_add(cpx_t a, cpx_t b) {
-    return (cpx_t){ a.real + b.real, a.imag + b.imag };
-}
-
-static inline cpx_t cpx_sub(cpx_t a, cpx_t b) {
-    return (cpx_t){ a.real - b.real, a.imag - b.imag };
-}
-
-static inline cpx_t cpx_mul(cpx_t a, cpx_t b) {
-    return (cpx_t){ a.real * b.real - a.imag * b.imag, a.real * b.imag + a.imag * b.real };
-}
-
-static inline double cpx_abs_square(cpx_t a) {
-    return a.real * a.real + a.imag * a.imag;
-}
-
 int calculate_mandelbrot(double real, double imag, int max_iter) {
-    cpx_t z = {0};
-    cpx_t c = {real, imag};
+    double complex z = 0.0 + 0.0 * 1.0fi;
+    double complex c = real + imag * 1.0fi;
     
     int i;
     for (i = 0; i < max_iter; ++i) {
-        cpx_t temp = cpx_mul(z, z);
-        z = cpx_add(temp, c);
-        if (cpx_abs_square(z) > 4.0) {
+        z = z * z + c;
+        if (creal(z) * creal(z) + cimag(z) * cimag(z) > 4.0) {
             break;
         }
     }
