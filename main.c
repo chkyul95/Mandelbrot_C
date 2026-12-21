@@ -2,10 +2,16 @@
 #include <stdint.h>
 #include <stdlib.h>
 
+#include <windows.h>
+
 #define WIDTH 1920
 #define HEIGHT 1080
 
 #define MAX_ITER 2048
+
+double get_elapsed_ms(LARGE_INTEGER start, LARGE_INTEGER end, LARGE_INTEGER freq) {
+    return (double)(end.QuadPart - start.QuadPart) * 1000.0 / (double)freq.QuadPart;
+}
 
 void save_bmp32(const char *filename, const uint32_t *pixels, int width, int height) {
     FILE *fp = fopen(filename, "wb");
@@ -86,7 +92,12 @@ int calculate_mandelbrot(int x, int y, int max_iter) {
 }
 
 int main() {
+    LARGE_INTEGER freq, start, end;
+    QueryPerformanceFrequency(&freq);
+    
     uint32_t *buffer = (uint32_t*)malloc(WIDTH * HEIGHT * sizeof(uint32_t));
+    
+    QueryPerformanceCounter(&start);
     
     for (int x = 0; x < WIDTH; ++x) {
         for (int y = 0; y < HEIGHT; ++y) {
@@ -101,7 +112,11 @@ int main() {
         }
     }
     
+    QueryPerformanceCounter(&end);
+    
     save_bmp32("mandelbrot.bmp", buffer, WIDTH, HEIGHT);
+    
+    printf("Calculation time: %.3f ms\n", get_elapsed_ms(start, end, freq));
     
     free(buffer);
     return 0;
